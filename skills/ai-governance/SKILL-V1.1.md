@@ -2,7 +2,7 @@
 name: project-documentation-governor
 description: Continuously audit, govern, consolidate, and maintain repository documentation by comparing Markdown files against the actual codebase, identifying contradictions, duplicates, stale information, undocumented architectural decisions, documentation drift, and AI context pollution. Generates and maintains a canonical documentation system optimized for AI-assisted development.
 version: 1.1
-author: Karin Bromér
+author: Odyn Brouwer
 ---
 
 # Project Documentation Governor
