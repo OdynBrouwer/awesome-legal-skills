@@ -1,0 +1,2 @@
+# awesome-legal-skills
+skills
