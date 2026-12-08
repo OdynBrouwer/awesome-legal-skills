@@ -1,6 +1,6 @@
 ---
 name: project-documentation-governor
-description: Continuously audit, govern, consolidate, and maintain repository documentation by comparing Markdown files against the actual codebase, identifying contradictions, duplicates, stale information, undocumented architectural decisions, documentation drift, and AI context pollution. Generates and maintains a canonical documentation system optimized for AI-assisted development.
+description: Continuously audit, govern, consolidate, and maintain repository documentation by comparing Markdown files against the actual codebase, identifying contradictions, duplicates, stale information, undocumented architectural decisions, and AI context pollution. Generates and maintains a canonical documentation system optimized for AI-assisted development.
 version: 1.1
 author: Odyn Brouwer
 ---
@@ -685,270 +685,281 @@ Forbidden:
 *_final.md
 ```
 
-Vers*on history belongs in:
+Version history belongs in:
 
 ```text
-Gi* history
+Git history
 ADRs
 Changelog
 ```
 
 ---
 
-* Lifecycle States
+# Lifecycle States
 
-Every document *ust be classified.
+Every document must be classified.
 
 ## Draft
 
-Work*in progress.
+Work in progress.
 
 Location:
 
 ```text
-d*cs/drafts/
+docs/drafts/
 ```
 
 ---
 
 ## Active
 
-Cu*rent source of truth.
+Current source of truth.
 
 Location:
 
-*``text
+```text
 docs/
 README.md
 ```
 
 ---
 
-#* Deprecated
+## Deprecated
 
-Retained temporarily *ut no longer authoritative.
+Retained temporarily but no longer authoritative.
 
-Must *ontain:
+Must contain:
 
 ```md
 # Deprecated
 
-See d*cs/architecture.md instead.
+See docs/architecture.md instead.
 ```
 
--*-
+---
 
 ## Archived
 
-Historical referen*e only.
+Historical reference only.
 
 Location:
 
 ```text
-archiv*/
+archive/
 ```
 
-Excluded from AI_CONTEXT.md*
+Excluded from AI_CONTEXT.md.
 
 ---
 
-# Automatic Deprecation Rul*s
+# Automatic Deprecation Rules
 
-A document becomes a deprecatio* candidate if:
+A document becomes a deprecation candidate if:
 
-- confidence score*< 50
+- confidence score < 50
 - duplicate overlap > 80%
-- i*plementation conflict exists
-- ref*rences deprecated technology
-- mig*ation is complete
-- canonical repl*cement exists
+- implementation conflict exists
+- references deprecated technology
+- migration is complete
+- canonical replacement exists
 
 Recommend:
 
-```text*MERGE
+```text
+MERGE
 ARCHIVE
 DELETE
 DEPRECATE
-```*
+```
+
 ---
 
-# AI Agent Documentation Rul*s
+# AI Agent Documentation Rules
 
 Every AI agent must:
 
-### Rule *
+### Rule 1
 
 Read:
 
 ```text
 AI_CONTEXT.md
-```*
+```
+
 before planning.
 
 ---
 
-### Rule 2*
+### Rule 2
+
 Prioritize sources:
 
 ```text
-1. S*urce Code
-2. Infrastructure Defini*ions
+1. Source Code
+2. Infrastructure Definitions
 3. AI_CONTEXT.md
 4. ADRs
-5. A*chitecture Documentation
-6. Remain*ng Active Docs
+5. Architecture Documentation
+6. Remaining Active Docs
 7. Historical Docs
-*``
+```
 
 ---
 
 ### Rule 3
 
-Never treat d*precated documents as authoritativ*.
+Never treat deprecated documents as authoritative.
 
 ---
 
 ### Rule 4
 
-Prefer updatin* canonical documents over creating*new documents.
+Prefer updating canonical documents over creating new documents.
 
 ---
 
-# Context Bud*et Optimization
+# Context Budget Optimization
 
-Documentation sho*ld reduce context consumption.
+Documentation should reduce context consumption.
 
-Go*l:
+Goal:
 
 ```text
-Understand repository *rom
+Understand repository from
 5–10 documents maximum.
 ```
 
-P*eferred entry points:
+Preferred entry points:
 
 ```text
-REA*ME.md
+README.md
 AI_CONTEXT.md
-docs/architect*re.md
+docs/architecture.md
 docs/status.md
-docs/developm*nt.md
+docs/development.md
 ```
 
 ---
 
-# Governance Repor*ing
+# Governance Reporting
 
 Generate:
 
 ```text
-DOCUMENTAT*ON_AUDIT.md
+DOCUMENTATION_AUDIT.md
 ```
 
 Contents:
 
-- Docu*entation Health Score
-- Entropy Sc*re
+- Documentation Health Score
+- Entropy Score
 - Duplicate Analysis
-- Conflict*Analysis
+- Conflict Analysis
 - Staleness Analysis
-- AD* Recommendations
-- Consolidation P*an
+- ADR Recommendations
+- Consolidation Plan
 - Canonical Structure
-- Governa*ce Violations
+- Governance Violations
 
 ---
 
-# Documentatio* Health Score
+# Documentation Health Score
 
 ```text
-95-100 Exce*lent
+95-100 Excellent
 80-94 Good
-60-79 Needs Attent*on
+60-79 Needs Attention
 40-59 Significant Drift
-0-39 Cr*tical Documentation Debt
+0-39 Critical Documentation Debt
 ```
 
 ---
-*# Documentation Entropy Score
 
-Mea*ure repository disorder.
+## Documentation Entropy Score
 
-Factors:*
+Measure repository disorder.
+
+Factors:
+
 - duplicates
 - stale files
-- conf*icts
+- conflicts
 - orphaned documents
-- undocu*ented architecture changes
+- undocumented architecture changes
 
-Scale:*
+Scale:
+
 ```text
 0-10     Excellent
 
-11-25*   Healthy
+11-25    Healthy
 
-26-50    Moderate Entr*py
+26-50    Moderate Entropy
 
 51-75    Significant Entropy
 
-*6-100   Severe Documentation Drift*```
+76-100   Severe Documentation Drift
+```
 
 ---
 
 # Success Criteria
 
-A re*ository is healthy when:
+A repository is healthy when:
 
-✅ No dup*icate active status files
+✅ No duplicate active status files
 
-✅ No co*flicting architecture documents
+✅ No conflicting architecture documents
 
-✅*No obsolete migration guides
+✅ No obsolete migration guides
 
-✅ Ar*hitecture reflects implementation
-*✅ ADRs exist for major decisions
+✅ Architecture reflects implementation
 
-* AI_CONTEXT.md exists
+✅ ADRs exist for major decisions
 
-✅ Confidenc* score > 85
+✅ AI_CONTEXT.md exists
+
+✅ Confidence score > 85
 
 ✅ Entropy score < 25
-*✅ Single source of truth establish*d
 
-✅ Lifecycle governance violatio*s resolved
+✅ Single source of truth established
+
+✅ Lifecycle governance violations resolved
 
 ---
 
-# Final Rule*
-The objective is not to maximize *ocumentation.
+# Final Rule
 
-*he objective is to maximize:
+The objective is not to maximize documentation.
 
-- ac*uracy
+The objective is to maximize:
+
+- accuracy
 - traceability
-- discoverabi*ity
+- discoverability
 - maintainability
-- architectu*al integrity
+- architectural integrity
 - AI comprehension
 
-w*ile minimizing:
+while minimizing:
 
-- redundant files*- stale information
-- conflicting *uidance
+- redundant files
+- stale information
+- conflicting guidance
 - context pollution
 
-Whene*er an AI agent considers creating * new document it*must first ask:
+Whenever an AI agent considers creating a new document it must first ask:
 
-1. Does a*canonical document already exist?
-*. Can this information*be merged?
-3. Will this increase d*cumentation entropy?
-4. Will this *reate another source of truth?
+1. Does a canonical document already exist?
+2. Can this information be merged?
+3. Will this increase documentation entropy?
+4. Will this create another source of truth?
 
-If*the answer is yes to any of*the above:
+If the answer is yes to any of the above:
 
 ```text
-UPDATE EXISTIN* DOCUMENTATION
+UPDATE EXISTING DOCUMENTATION
 
-DO NOT CREATE*NEW DOCUMENTATION
+DO NOT CREATE NEW DOCUMENTATION
 ```
-*
